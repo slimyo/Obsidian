@@ -9,14 +9,14 @@
 | **未初始化** | `np.empty(shape)`<br>返回内存垃圾值，shape 同输入 | `torch.empty(*size)`<br>同左，常用于后续赋值预分配内存 |
 | **单位矩阵** | `np.eye(N)`<br>返回 N×N 的单位矩阵 | `torch.eye(n)`<br>同左 |
 #### 2. 形状操作
-| 操作 | NumPy API 示例 | PyTorch API 示例 | 备注 |
-| :--- | :--- | :--- | :--- |
-| **查看形状** | `x.shape`<br>返回 tuple | `x.size()` 或 `x.shape`<br>返回 `torch.Size` (tuple子类) | |
-| **重塑** | `np.reshape(a, newshape)`<br>返回新形状视图或副本 | `x.reshape(*shape)` 或 `x.view(*shape)` | **PyTorch**: `view` 要求内存连续，`reshape` 兼容性更好 |
-| **展平** | `np.ravel(a)`<br>返回视图(尽量) | `x.flatten()`<br>返回连续副本 | `flatten` 更安全，`ravel` 更省内存 |
-| **增加维度** | `np.newaxis` (切片用法)<br>如 `x[:, None]` | `x.unsqueeze(dim)`<br>在指定 `dim` 插入长度为1的维度 | PyTorch 函数式更直观 |
-| **减少维度** | `np.squeeze(a)`<br>移除所有长度为1的维度 | `x.squeeze(dim)`<br>不填 `dim` 则移除所有1维；指定则移除特定维 | |
-| **维度置换** | `np.transpose(a, axes)`<br>如 `(1, 0, 2)` | `x.permute(*dims)`<br>如 `(1, 0, 2)` | **注意**: PyTorch 用 `permute`，NumPy 用 `transpose` |
+| 操作       | NumPy API 示例                             | PyTorch API 示例                                      | 备注                                              |
+| :------- | :--------------------------------------- | :-------------------------------------------------- | :---------------------------------------------- |
+| **查看形状** | `x.shape`<br>返回 tuple                    | `x.size()` 或 `x.shape`<br>返回 `torch.Size` (tuple子类) |                                                 |
+| **重塑**   | `np.reshape(a, newshape)`<br>返回新形状视图或副本  | `x.reshape(*shape)` 或 `x.view(*shape)`              | **PyTorch**: `view` 要求内存连续，`reshape` 兼容性更好      |
+| **展平**   | `np.ravel(a)`<br>返回视图(尽量)                | `x.flatten()`<br>返回连续副本                             | `flatten` 更安全，`ravel` 更省内存                      |
+| **增加维度** | `np.newaxis` (切片用法)<br>如 `x[:, None]`    | `x.unsqueeze(dim)`<br>在指定 `dim` 插入长度为1的维度           | PyTorch 函数式更直观                                  |
+| **减少维度** | `np.squeeze(a)`<br>移除所有长度为1的维度           | `x.squeeze(dim)`<br>不填 `dim` 则移除所有1维；指定则移除特定维       |                                                 |
+| **维度置换** | `np.transpose(a, axes)`<br>如 `(1, 0, 2)` | `x.permute(*dims)`<br>如 `(1, 0, 2)`                 | **注意**: PyTorch 用 `permute`，NumPy 用 `transpose` |
 #### 3. 数学运算：聚合与归约
 | 操作 | NumPy API 示例 | PyTorch API 示例 | 关键差异 |
 | :--- | :--- | :--- | :--- |
